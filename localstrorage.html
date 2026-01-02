@@ -1,0 +1,28 @@
+
+
+<input type="text" id="nameInput" placeholder="Enter your name">
+<button onclick="saveName()">Save</button>
+<button onclick="showName()">Show</button>
+<button onclick="clearName()">Clear</button>
+
+<script>
+function saveName() {
+  let name = document.getElementById("nameInput").value;
+  localStorage.setItem("userName", name);
+  alert("Name saved in local storage!");
+}
+
+function showName() {
+  let saved = localStorage.getItem("userName");
+  if (saved) {
+    alert("Saved Name: " + saved);
+  } else {
+    alert("No name found!");
+  }
+}
+
+function clearName() {
+  localStorage.removeItem("userName");
+  alert("Name removed!");
+}
+</script>
